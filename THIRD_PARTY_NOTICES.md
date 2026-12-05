@@ -2,7 +2,7 @@
 
 This plugin bundles skill and agent content authored by others. Licenses are reproduced in `LICENSE-THIRD-PARTY`.
 
-## `assets/skills/community/` — 21 skills
+## `assets/skills/community/` — 18 skills
 
 Source: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (commit pinned at initial import)
 License: MIT — © 2025 Addy Osmani
@@ -11,8 +11,6 @@ Skills imported verbatim (except where noted below):
 - api-and-interface-design
 - browser-testing-with-devtools
 - ci-cd-and-automation
-- code-review-and-quality
-- code-simplification
 - context-engineering
 - debugging-and-error-recovery
 - deprecation-and-migration
@@ -23,17 +21,14 @@ Skills imported verbatim (except where noted below):
 - incremental-implementation
 - performance-optimization
 - planning-and-task-breakdown
-- security-and-hardening
 - shipping-and-launch
 - source-driven-development
 - spec-driven-development
 - test-driven-development
 - using-agent-skills
 
-`code-review-and-quality` and `test-driven-development` additionally contain internal
-Metaphor/Backbone-specific sections (Clean Architecture review checks, regeneration-safe
-custom-code rules, four-layer test strategy) added by this project beyond the upstream
-source. Those additions are internal content, not from addyosmani/agent-skills.
+`test-driven-development` additionally contains internal Metaphor/Backbone-specific
+sections (four-layer test strategy) added by this project beyond the upstream source. Those additions are internal content, not from addyosmani/agent-skills.
 
 ## `assets/agents/` — merged agents
 

@@ -14,7 +14,7 @@ maintain in production.
 ```bash
 metaphor agent install <name>            # into this project's ./.claude/
 metaphor agent install <name> --global   # into ~/.claude/ (every project)
-metaphor agent install --all             # everything (40 skills + 13 agents)
+metaphor agent install --all             # everything (28 skills + 13 agents)
 ```
 
 New to skills? Install `using-agent-skills` first — it's the meta-skill for invoking and composing
@@ -28,14 +28,14 @@ the rest.
 
 | Phase | Goal | Primary skills | Primary agents | Key `metaphor` commands |
 |-------|------|----------------|----------------|-------------------------|
-| [1 · Ideation](1-ideation.md) | Turn an idea into a shaped, modeled concept | `idea-refine`, `domain-specific-expert`, `creative-domain-architect`, `business-flow-bdd` | `business-flow` | `metaphor info` |
-| [2 · Planning & Design](2-planning-and-design.md) | Decide the spec, interfaces, and architecture | `planning-and-task-breakdown`, `spec-driven-development`, `api-and-interface-design`, `framework-architect`, `modules-orchestrator`, `cloud-infrastructure-architect`, `documentation-and-adrs`, `council` | `technical-writer`, `council-chair`, `council-skeptic`, `council-steelman` | `metaphor graph`, `metaphor show projects` |
-| [3 · Development](3-development.md) | Build it in small, verified steps | `metaphor-cli-master`, `backbone-schema-maintainer`, `custom-logic-specialist`, `incremental-implementation`, `source-driven-development`, `test-driven-development`, `code-simplification`, `frontend-ui-engineering`, `crate-maintainer`, `apps-maintainer`, `database-migration-specialist`, `backbone-cli-master` | `refactorer` | `metaphor build`, `metaphor dev serve`, `metaphor make` |
+| [1 · Ideation](1-ideation.md) | Turn an idea into a shaped, modeled concept | `idea-refine`, `domain-specific-expert`, `business-flow-bdd` | `business-flow` | `metaphor info` |
+| [2 · Planning & Design](2-planning-and-design.md) | Decide the spec, interfaces, and architecture | `planning-and-task-breakdown`, `spec-driven-development`, `api-and-interface-design`, `cloud-infrastructure-architect`, `documentation-and-adrs`, `council` | `technical-writer`, `council-chair`, `council-skeptic`, `council-steelman` | `metaphor graph`, `metaphor show projects` |
+| [3 · Development](3-development.md) | Build it in small, verified steps | `metaphor-cli-master`, `incremental-implementation`, `source-driven-development`, `test-driven-development`, `frontend-ui-engineering` | `refactorer` | `metaphor build`, `metaphor dev serve`, `metaphor schema schema generate` |
 | [4 · Testing](4-testing.md) | Prove it works and stays fast | `test-driven-development`, `business-flow-bdd`, `browser-testing-with-devtools`, `debugging-and-error-recovery`, `performance-optimization`, `chaos-engineering` | `test-writer`, `business-flow`, `debugger`, `perf-analyzer` | `metaphor test --affected`, `metaphor chaos --dry-run` |
-| [5 · Review](5-review.md) | Catch defects before merge | `code-review-and-quality`, `security-and-hardening`, `code-simplification`, `council` | `code-reviewer`, `security-auditor`, `perf-analyzer`, `council-chair`, `council-skeptic`, `council-steelman` | `metaphor lint check` |
+| [5 · Review](5-review.md) | Catch defects before merge | `council` (plus the built-in `/code-review`, `/security-review`, `/simplify`) | `code-reviewer`, `security-auditor`, `perf-analyzer`, `council-chair`, `council-skeptic`, `council-steelman` | `metaphor lint check` |
 | [6 · Documentation](6-documentation.md) | Make it understandable to others | `framework-handbook`, `documentation-and-adrs`, `domain-specific-expert`, `business-flow-bdd` | `technical-writer`, `doc-writer`, `onboarding-explainer` | `metaphor docs generate` |
 | [7 · Deployment](7-deployment.md) | Ship it safely and repeatably | `shipping-and-launch`, `ci-cd-and-automation`, `cloud-infrastructure-architect` | — | `metaphor compose generate`, `metaphor build --all` |
-| [8 · Maintenance](8-maintenance.md) | Keep it healthy and evolving | `deprecation-and-migration`, `database-migration-specialist`, `crate-maintainer`, `apps-maintainer`, `performance-optimization`, `security-and-hardening`, `debugging-and-error-recovery` | `debugger`, `perf-analyzer`, `security-auditor`, `refactorer`, `onboarding-explainer` | `metaphor doctor`, `metaphor test --affected --base=main` |
+| [8 · Maintenance](8-maintenance.md) | Keep it healthy and evolving | `deprecation-and-migration`, `performance-optimization`, `debugging-and-error-recovery` | `debugger`, `perf-analyzer`, `security-auditor`, `refactorer`, `onboarding-explainer` | `metaphor doctor`, `metaphor test --affected --base=main` |
 
 ## Cross-cutting tools
 
@@ -54,11 +54,10 @@ to a single stage:
 ## The whole flow, in one breath
 
 Refine the idea (`idea-refine`) and model its domain + business flows
-(`creative-domain-architect`, `business-flow-bdd`) → break it down and design the spec, APIs, and
-architecture (`planning-and-task-breakdown`, `spec-driven-development`, `api-and-interface-design`,
-`framework-architect`) → build incrementally against the schema SSoT (`incremental-implementation`,
-`backbone-schema-maintainer`, `custom-logic-specialist`) → test and debug (`test-writer`,
+(`business-flow-bdd`) → break it down and design the spec, APIs, and
+architecture (`planning-and-task-breakdown`, `spec-driven-development`, `api-and-interface-design`) → build incrementally against the schema SSoT (`incremental-implementation`,
+`source-driven-development`) → test and debug (`test-writer`,
 `business-flow`, `debugger`, `perf-analyzer`) → review for quality and security (`code-reviewer`,
 `security-auditor`) → document it (`technical-writer`, `doc-writer`) → ship it
-(`shipping-and-launch`, `ci-cd-and-automation`) → and keep it healthy (`deprecation-and-migration`,
-`apps-maintainer`, and the debug/perf/security agents on call).
+(`shipping-and-launch`, `ci-cd-and-automation`) → and keep it healthy (`deprecation-and-migration`
+and the debug/perf/security agents on call).

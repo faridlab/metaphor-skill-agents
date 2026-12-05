@@ -46,7 +46,7 @@ page, but this is the canonical skeleton. Produce a top-level `docs/` index that
    - **Data & control flow** — a request/operation traced end-to-end.
    Use diagrams (Mermaid) plus prose. Each diagram has a caption that states what to notice.
 5. **Maintainer guide** — *Maintainer.* How to maintain and how to add a feature without
-   breaking conventions: schema-YAML SSoT and regeneration, `// <<< CUSTOM` regen-safe markers,
+   breaking conventions: schema-YAML SSoT and regeneration, hand code in `<name>.ext.rs` extension files (ADR-0031),
    the plugin model, where new code goes per layer, versioning/MSRV policy, release flow.
 6. **App-developer guide** — *App developer.* Install → quickstart (smallest thing that runs) →
    key concepts → recipes ("how do I…") → configuration → troubleshooting. Examples must run.
@@ -106,7 +106,7 @@ keep the docs downstream of them:
 - The live CLI — run `metaphor info`, `metaphor list`, `metaphor graph`, `metaphor <cmd> --help`
   to capture the real command surface rather than guessing.
 - For `module` projects: the **schema YAML is the SSoT**; document generated behavior from the
-  schema, and document only the `// <<< CUSTOM` regions as hand-written.
+  schema, and document only the `*.ext.rs` extension files and `user_owned` files as hand-written.
 
 When the code and an existing doc disagree, the code wins — fix the doc and flag the drift.
 
@@ -127,7 +127,7 @@ When the code and an existing doc disagree, the code wins — fix the doc and fl
 Skeleton pages live in `templates/` next to this skill — fill, don't free-write from zero:
 
 - `architecture.md` — C4 sections with Mermaid placeholders.
-- `maintainer-guide.md` — add-a-feature walkthrough with the CUSTOM-marker and regen rules.
+- `maintainer-guide.md` — add-a-feature walkthrough with the extension-file and regen rules.
 - `developer-guide.md` — install → quickstart → recipes → troubleshooting.
 - `adr-NNNN.md` — single-decision ADR.
 
@@ -157,5 +157,5 @@ Skeleton pages live in `templates/` next to this skill — fill, don't free-writ
 - `doc-writer` (agent) — README, API reference, inline comments. Delegate single-file work to it.
 - `documentation-and-adrs` (skill) — reader-first writing and ADR mechanics.
 - `metaphor-cli-master` (skill) — the real command surface to document.
-- `creative-domain-architect` / `modules-orchestrator` (skills) — source the ubiquitous language.
+- The module's `schema/models/*.model.yaml` and its header comments — source the ubiquitous language.
 - `business-flow-bdd` (skill) — when the docs need to describe feature behavior as flows.

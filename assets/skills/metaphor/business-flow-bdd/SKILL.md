@@ -41,7 +41,7 @@ Business flows are not free-floating — they correspond to the system's structu
 - **Actors** correspond to roles in the ubiquitous language.
 
 Use this to find the right module and to keep terminology consistent. Source the ubiquitous
-language from the domain — defer to `creative-domain-architect` and `modules-orchestrator`. A flow
+language from the domain — the module's schema YAML and its header comments. A flow
 should never introduce a term the glossary doesn't have.
 
 ## Gherkin / BDD authoring
@@ -144,5 +144,4 @@ definition stub.
 - `business-flow` (agent) — drives this skill in author + test modes.
 - `test-writer` (agent) — unit/integration test mechanics below the business level.
 - `spec-driven-development` / `test-driven-development` (skills) — spec-first discipline.
-- `creative-domain-architect` / `modules-orchestrator` (skills) — ubiquitous language & module map.
 - `framework-handbook` (skill) — when flows feed the framework handbook.

@@ -38,10 +38,6 @@ skills:
       summary: "Browser-based testing workflows using DevTools"
     - name: ci-cd-and-automation
       summary: "CI/CD pipelines and automation patterns"
-    - name: code-review-and-quality
-      summary: "Five-dimension review: correctness, readability, architecture, security, perf"
-    - name: code-simplification
-      summary: "Reduce complexity; remove dead code; collapse abstractions"
     - name: context-engineering
       summary: "Designing context windows and prompts for coding agents"
     - name: debugging-and-error-recovery
@@ -62,8 +58,6 @@ skills:
       summary: "Measure-first perf improvements; algorithmic over micro-opts"
     - name: planning-and-task-breakdown
       summary: "Break a task into plan + steps before coding"
-    - name: security-and-hardening
-      summary: "Secure coding, input validation, hardening"
     - name: shipping-and-launch
       summary: "Ship-readiness, rollout plans, launch checks"
     - name: source-driven-development
@@ -75,25 +69,6 @@ skills:
     - name: using-agent-skills
       summary: "Meta-skill: how to invoke and compose skills"
 
-  backbone:
-    - name: backbone-cli-master
-      summary: "Master 20+ Backbone CLI commands, orchestrate workflows"
-    - name: backbone-schema-maintainer
-      summary: "Backbone DSL, 20+ code generators, DDD+Clean Arch"
-    - name: framework-architect
-      summary: "System-level architecture decisions, framework evolution"
-    - name: custom-logic-specialist
-      summary: "// <<< CUSTOM pattern, regeneration-safe extensions"
-    - name: database-migration-specialist
-      summary: "PostgreSQL migrations via Backbone tooling"
-    - name: crate-maintainer
-      summary: "Shared crate versioning, Backbone crate integration"
-    - name: apps-maintainer
-      summary: "App lifecycle, module integration, health monitoring"
-    - name: creative-domain-architect
-      summary: "DDD domain modeling, ubiquitous language, reusable patterns"
-    - name: modules-orchestrator
-      summary: "Cross-module coordination, module boundaries"
 
 # Subagents are standalone .md files with frontmatter (name, description, tools, model).
 agents:
@@ -137,7 +112,7 @@ claude_md:
     - name: backend-service
       summary: "Axum + SQLx + Tokio runnable server, modules composition"
     - name: module
-      summary: "DDD domain module: schema-YAML SSoT, CUSTOM markers, GenericCrudService pattern"
+      summary: "DDD domain module: schema-YAML SSoT, hand code in .ext.rs extension files, GenericCrudService pattern"
     - name: cli-tool
       summary: "Subcommand dispatcher with plugin discovery"
     - name: mobileapp
