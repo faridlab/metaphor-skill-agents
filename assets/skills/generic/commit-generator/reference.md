@@ -1,27 +1,5 @@
 # Reference Documentation for Commit Generator
 
-## Project Documentation References
-
-### Core Framework Documentation
-- **[FRAMEWORK.md](../../docs/technical/FRAMEWORK.md)** - Complete framework guide and architecture
-- **[QUICKSTART.md](../../docs/technical/QUICKSTART.md)** - Quick start guide for development
-- **[API_GUIDELINES.md](../../docs/technical/API_GUIDELINES.md)** - API design standards and patterns
-
-### Commit Standards
-- **[ARCHITECTURE_PATTERNS.md](../../docs/technical/ARCHITECTURE_PATTERNS.md)** - Development patterns and conventions
-- **[SELF_DOCUMENTATION_STANDARDS.md](../../docs/technical/SELF_DOCUMENTATION_STANDARDS.md)** - Documentation practices
-- **[MANUAL_LOGIC_GUIDE.md](../../docs/technical/MANUAL_LOGIC_GUIDE.md)** - Code generation and manual logic patterns
-
-### Module Structure
-- **[MODULE_ECOSYSTEM.md](../../docs/technical/MODULE_ECOSYSTEM.md)** - Module architecture and boundaries
-- **[DDD_BOUNDED_CONTEXTS.md](../../docs/technical/DDD_BOUNDED_CONTEXTS.md)** - Domain-driven design patterns
-- **[MODULAR_MONOLITH_GUIDE.md](../../docs/MODULAR_MONOLITH_GUIDE.md)** - Modular monolith architecture
-
-### Schema and Code Generation
-- **[SCHEMA/WORKFLOW.md](../../docs/schema/WORKFLOW.md)** - Schema development workflow
-- **[SCHEMA/GENERATION.md](../../docs/schema/GENERATION.md)** - Code generation patterns
-- **[SCHEMA/MIGRATION_GUIDE.md](../../docs/schema/MIGRATION_GUIDE.md)** - Migration practices
-
 ## Commit Types Reference
 
 ### Conventional Commit Specification

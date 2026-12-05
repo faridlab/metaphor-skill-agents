@@ -5,6 +5,47 @@ All notable changes to `metaphor-skill-agents` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-05
+
+### Removed
+- **The nine `backbone/` skills** (`apps-maintainer`, `backbone-cli-master`,
+  `backbone-schema-maintainer`, `crate-maintainer`, `creative-domain-architect`,
+  `custom-logic-specialist`, `database-migration-specialist`, `framework-architect`,
+  `modules-orchestrator`, about 500 KB). They described an earlier monorepo layout, a `backbone`
+  CLI, a schema format the parser ignores and the `// <<< CUSTOM` zones that extension files
+  replaced (ADR-0031); their helper scripts failed on current modules. The few rules that still
+  hold (schema first, hand code in `.ext.rs`, business rules out of handlers, domain naming) now
+  sit in the `type-module` CLAUDE.md template.
+- **`code-review-and-quality`, `code-simplification` and `security-and-hardening`**: never used,
+  and Claude Code ships `/code-review`, `/simplify` and `/security-review`. The
+  `code-reviewer` and `security-auditor` agents stay.
+- The `commit-generator` Rust analyzer and the `idea-refine` setup script: the analyzer matched a
+  `libs/modules` layout that no longer exists, and the script pointed at a path skills are not
+  installed under.
+
+### Changed
+- **`type-module` template** cut from 10.6 KB to about 2 KB of rules an agent cannot read off
+  the code: regenerate with `metaphor schema schema generate`, hand code in extension files,
+  released migrations are never edited, sibling dependencies need the allowlist, releasing is a
+  version bump. Dropped the false claims (twelve CRUD endpoints, `metaphor make entity`,
+  `src/module.rs`, `NNN_` migrations, no binary target, compile-time checked queries) and the
+  graphify section; the Rust rules become a pointer to the handbook page.
+- **`type-cli-tool` template** cut from 6.9 KB to about 1.6 KB: dropped the invented
+  `pub fn run(Options)` layout, the folder tree and the `metaphor lint check` line; kept the
+  stdout/stderr, dry-run, namespace-dispatch and embedded-asset rules.
+- Both templates carry the Rust rules as a short marked pointer block to the handbook page.
+- **`workspace-consumer` template** says module versions come from the service's `Cargo.lock`
+  through `refs_from` (no `ref:` in `metaphor.yaml`) and that `modules/` is read-only, so sync
+  fails rather than wipes.
+- `type-crate`, `type-backend-service`, `type-mobileapp`, `workspace-framework`: pointers to the
+  removed skills dropped; `metaphor lint check` described as clippy, SQLx no longer called
+  compile-time checked.
+- `framework-handbook` and `business-flow-bdd` teach extension files instead of CUSTOM markers.
+
+Projects pick this up with `metaphor agent claude update` (templates) and
+`metaphor agent update` (skills). Copies of the removed skills already installed in a
+`.claude/skills/` folder stay until removed with `metaphor agent remove <name>`.
+
 ## [0.4.1] - 2026-10-17
 
 ### Changed

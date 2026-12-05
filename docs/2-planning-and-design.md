@@ -10,8 +10,6 @@ module boundaries, and an architecture, with the key decisions recorded.
 | `planning-and-task-breakdown` | skill | Breaks a task into a plan + ordered steps before coding | The work is more than a small change and needs sequencing | `metaphor agent install planning-and-task-breakdown` |
 | `spec-driven-development` | skill | Write the spec first; code follows the spec | You want behavior agreed and written down before implementation | `metaphor agent install spec-driven-development` |
 | `api-and-interface-design` | skill | Stable API/interface design; REST/GraphQL/module boundaries | You're shaping a public surface other code will depend on | `metaphor agent install api-and-interface-design` |
-| `framework-architect` | skill | System-level architecture decisions, framework evolution | You're making structural choices that are expensive to reverse | `metaphor agent install framework-architect` |
-| `modules-orchestrator` | skill | Cross-module coordination and boundaries | The design spans several modules and you must define their seams | `metaphor agent install modules-orchestrator` |
 | `cloud-infrastructure-architect` | skill | Multi-cloud design, cost optimization, security | The design needs infrastructure/topology decisions early | `metaphor agent install cloud-infrastructure-architect` |
 | `documentation-and-adrs` | skill | Reader-first docs and architecture decision records | You're making a decision worth recording so future-you knows *why* | `metaphor agent install documentation-and-adrs` |
 | `framework-handbook` | skill | Authors architecture docs (C4), the "why" of tech choices | You want the architecture written up as part of the design | `metaphor agent install framework-handbook` |
@@ -28,8 +26,8 @@ module boundaries, and an architecture, with the key decisions recorded.
    and identifies the risky ones.
 2. **Write the spec.** Use `spec-driven-development` to state the intended behavior before code;
    for anything other code consumes, design the surface with `api-and-interface-design`.
-3. **Decide the architecture.** Use `framework-architect` for system-level choices and
-   `modules-orchestrator` to set module boundaries; reach for `cloud-infrastructure-architect` when
+3. **Decide the architecture.** Record system-level choices as ADRs (`documentation-and-adrs`),
+   or run `council` for a contested call; reach for `cloud-infrastructure-architect` when
    topology/infra is in scope. Inspect the existing shape with `metaphor graph` and
    `metaphor show projects`.
 4. **Pressure-test the big calls.** For a structural choice that's expensive to reverse, run the

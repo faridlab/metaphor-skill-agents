@@ -28,7 +28,7 @@ pub fn run(opts: Options) -> Result<()> {
             .filter(|e| &e.category == cat)
             .collect();
         if filtered.is_empty() {
-            bail!("no bundled entries match category '{cat}' (try: generic, backbone, agents)");
+            bail!("no bundled entries match category '{cat}' (try: generic, community, metaphor, agents)");
         }
         filtered
     } else {
