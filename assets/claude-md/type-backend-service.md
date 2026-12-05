@@ -60,7 +60,7 @@ Cargo.toml                 # deps: backbone-* crates + domain modules
 
 - HTTP: **Axum 0.7**
 - gRPC: **Tonic 0.12** + Prost 0.13 (feature-gated)
-- DB: **PostgreSQL** via **SQLx 0.8** (compile-time checked queries)
+- DB: **PostgreSQL** via **SQLx 0.8**
 - Async: **Tokio 1.x** (full features)
 - Serialization: serde / serde_json / serde_yaml
 - Errors: `thiserror` for typed boundaries, `anyhow` inside `main.rs`
@@ -82,11 +82,8 @@ Cargo.toml                 # deps: backbone-* crates + domain modules
 
 ## Deeper knowledge (load on demand)
 
-- Skill: `backbone-cli-master` — Backbone CLI surface + workflows.
-- Skill: `modules-orchestrator` — composing modules into a service.
-- Skill: `framework-architect` — framework crate layering.
 - Skill: `api-and-interface-design` — REST/gRPC/GraphQL surface shape.
-- Skill: `security-and-hardening` — authz, input validation, secret handling.
+- Agent: `security-auditor` (or the built-in `/security-review`) — authz, input validation, secret handling.
 
 ## Anti-patterns
 

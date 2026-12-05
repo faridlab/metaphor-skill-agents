@@ -104,7 +104,6 @@ local.properties                       # API_BASE_URL, GOOGLE_MAPS_API_KEY, etc.
 
 ## Deeper knowledge (load on demand)
 
-- Skill: `apps-maintainer` — app lifecycle + codegen workflow.
 - Skill: `frontend-ui-engineering` — Compose patterns + a11y.
 - Skill: `api-and-interface-design` — networking contracts with the backend service.
 - Skill: `source-driven-development` — staying aligned with backend schema.

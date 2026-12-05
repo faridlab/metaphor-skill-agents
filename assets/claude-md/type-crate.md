@@ -17,7 +17,7 @@ A Rust library crate (`lib.rs`, no `main.rs`) inside a Metaphor workspace. Expos
 ```bash
 metaphor dev build               # build this crate
 metaphor dev test                # run tests
-metaphor lint check              # clippy + rustfmt + cargo-audit
+metaphor lint check              # clippy
 metaphor docs generate           # rustdoc + coverage check
 ```
 
@@ -64,8 +64,6 @@ README.md                  # what this crate does, in 5 lines
 ## Deeper knowledge (load on demand)
 
 - Skill: `api-and-interface-design` — when shaping the public API.
-- Skill: `crate-maintainer` — versioning, feature design, MSRV policy.
-- Skill: `code-simplification` — keeping surfaces small.
 - Skill: `performance-optimization` — measure-first; don't preemptively optimize.
 
 ## Anti-patterns

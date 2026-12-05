@@ -5,14 +5,14 @@ description: Root CLAUDE.md for a product workspace that consumes Metaphor via r
 
 # Metaphor Consumer Workspace
 
-> Type: **consumer workspace** — a product repo that *uses* Metaphor. Upstream framework crates / modules are declared in `metaphor.yaml` (`remote:` + `ref:`), resolved to SHAs in `metaphor.lock`, synced into `modules/` by `metaphor sync`. Apps live under `apps/`.
+> Type: **consumer workspace** — a product repo that *uses* Metaphor. Upstream framework crates / modules are declared in `metaphor.yaml` (`remote:`), versioned by the service app's `Cargo.lock` (crates.io, read through `refs_from`), resolved to SHAs in `metaphor.lock`, synced into `modules/` by `metaphor sync`. Apps live under `apps/`.
 > This file orients Claude; depth lives in referenced docs — load on demand.
 
 ## Golden path
 
 ```bash
 metaphor doctor                  # tooling + upstream health
-metaphor sync                    # clone/update remote modules to pinned refs
+metaphor sync                    # fill modules/ from the released crates
 metaphor info                    # where am I?
 metaphor migration run-all       # bring DBs up to date
 metaphor dev serve               # run the current app
@@ -21,8 +21,8 @@ metaphor dev serve               # run the current app
 ## Rules
 
 - **MUST** run `metaphor sync` after pulling changes that touch `metaphor.yaml` or `metaphor.lock`.
-- **MUST** treat `modules/` as read-only upstream clones — **NEVER** edit inside `modules/*` (wiped on next sync). Fix upstream, re-pin, re-sync.
-- **MUST** pin refs in `metaphor.yaml`; check in `metaphor.lock`; **NEVER** hand-edit the lock — regenerate via `metaphor sync --update` and commit both together.
+- **MUST** treat `modules/` as read-only — it holds the exact released crates the service compiles. **NEVER** edit inside `modules/*`: the files are read-only and the next `metaphor sync` fails until `metaphor sync --update` restores the release. Fix upstream, release, `cargo update`, re-sync.
+- **MUST** take module versions from the service app's `Cargo.lock` (`refs_from` in `metaphor.yaml`); **NEVER** add a module `ref:`. Upgrade with `cargo update`, then `metaphor sync`; check in `metaphor.lock` and **NEVER** hand-edit either lock.
 - **MUST** declare every hand-written, non-schema-derived file under `apps/<app>/metaphor.codegen.yaml` → `user_owned:`, and **NEVER** edit a generated file: hand code lives in a `<name>.ext.rs` extension file beside it (ADR-0031 in metaphora's handbook) — `mod.ext.rs` for a directory, `lib.ext.rs` for the module struct and builder. Modules on the extension layout carry no CUSTOM zones, regeneration writes generated files whole, and `metaphor schema doctor` fails on any generated file that differs from fresh output.
 - **NEVER** copy files between apps — promote shared code to an upstream module.
 - **MUST** declare every required runtime env var in the matching `.env.*.example` template (the example is the contract; stacks fail-fast on missing vars — no silent defaults).
@@ -35,7 +35,7 @@ metaphor dev serve               # run the current app
 
 ```
 metaphor.yaml / metaphor.lock   # projects[] + resolved SHAs (check in together)
-modules/                        # upstream clones — READ-ONLY
+modules/                        # released upstream crates — READ-ONLY
 apps/                           # one project per app; each carries its own CLAUDE.md
 deployment/                     # compose.dev.yaml / compose.yaml, proxy, observability, backups
 docs/                           # runbooks; chaos/ and agent/ where the workspace ships them
@@ -53,7 +53,7 @@ metaphor.deploy.yaml            # envs, services, image tags
 | `docs/chaos/README.md` | the chaos gate: criteria, catalog, how to run |
 | `docs/LOCAL-DEVELOPMENT.md` · `docs/PRODUCTION-DEPLOYMENT.md` · `docs/RELEASE-RUNBOOK.md` | running stacks / shipping |
 | `metaphor.deploy.yaml`, `deployment/compose.*.yaml` | deploy / stack work |
-| Skill `metaphor-cli-master` · `backbone-cli-master` · `modules-orchestrator` | CLI depth, Backbone workflows, module composition |
+| Skill `metaphor-cli-master` | CLI depth |
 
 <!-- rust-rules:start (one identical copy in every Rust repo; full text: metaphora docs/handbook/rust-rules.md) -->
 ## Rust rules (NS01 to NS12)

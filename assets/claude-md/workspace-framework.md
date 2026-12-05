@@ -73,7 +73,6 @@ Discovery order: `$PATH` → `$METAPHOR_PLUGIN_BIN_DIR` → `~/.metaphor/bin/`.
 ## Deeper knowledge (load on demand)
 
 - Skill: `metaphor-cli-master` — complete CLI surface, plugins, workflows.
-- Skill: `backbone-cli-master` — Backbone-specific workflows.
 - Skill: `planning-and-task-breakdown` — before big cross-project changes.
 - Skill: `context-engineering` — when wiring Claude into new surfaces.
 
