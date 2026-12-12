@@ -29,6 +29,7 @@ metaphor lint check                       # clippy + fmt + audit
 - **MUST** register every domain module in `main.rs` via its builder (`AccountingModule::builder().with_database(pool).build()?`) and merge its router.
 - **MUST** run migrations through `backbone_orm::migrations::MigrationManager` (or `metaphor dev db migrate`) — never hand-ordered `sqlx::migrate!`.
 - **MUST** use `BackboneCrudHandler` / `GenericCrudService` / `GenericCrudRepository` wiring; don't hand-roll CRUD routes.
+- **SHOULD** start any hand-written code here (flow, handler, repository, migration, consumer) from `metaphor make` (`flow`, `handler`, `repository`, `migration --rls`, `consumer`, `ext`), run from the crate root, and load the `code-patterns` skill; patterns: <https://github.com/faridlab/metaphora/tree/main/docs/handbook/patterns>.
 - **NEVER** put business logic here. Feature work belongs in the owning `module` project.
 - **NEVER** hand-write SQL migrations when the module's schema YAML can regenerate them. Edit `schema/models/*.model.yaml` upstream instead.
 - **SHOULD** expose `/health`, `/readyz`, `/metrics` (Prometheus) and structured JSON logs.

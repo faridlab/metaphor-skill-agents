@@ -15,6 +15,7 @@ A library crate that owns one business domain and is composed into a backend ser
 - Hand code lives in `<name>.ext.rs` beside the generated file (`mod.ext.rs` for a directory,
   `lib.ext.rs` for the module struct and builder, ADR-0031). A wholly hand-written file is listed
   under `user_owned:` in `metaphor.codegen.yaml`.
+- Start new hand-written code from `metaphor make` (`flow`, `value-object`, `refusal`, `hook-rule`, `ext`, `migration --rls`, `consumer`, `aggregate`) run from the crate root, and load the `code-patterns` skill; patterns: <https://github.com/faridlab/metaphora/tree/main/docs/handbook/patterns>.
 - Business rules belong in services or the domain layer, never in HTTP handlers.
 - A released migration is never edited: add a new timestamped `.up.sql` / `.down.sql` pair.
 - Never edit another module's schema. A dependency on a sibling module needs a line in

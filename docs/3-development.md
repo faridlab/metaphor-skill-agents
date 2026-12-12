@@ -8,6 +8,7 @@ the established module boundaries, committed cleanly as you go.
 | Name | Kind | What it does | Reach for it when… | Install |
 |------|------|--------------|--------------------|---------|
 | `metaphor-cli-master` ✱ | skill | Treat `metaphor` as the first-class build/dev entry point | Always, inside a Metaphor workspace | `metaphor agent install metaphor-cli-master` |
+| `code-patterns` | skill | Start Rust code from the scaffold `metaphor make` writes; no hand-written copies of a shape a command produces | You are about to write a flow, value object, handler, repository, migration, hook rule or consumer | `metaphor agent install code-patterns` |
 | `incremental-implementation` | skill | Ship in small verified steps, not big-bang changes | Any non-trivial build — keep each step provable | `metaphor agent install incremental-implementation` |
 | `source-driven-development` | skill | Work from the source of truth; avoid drifting copies | You might otherwise hand-edit generated/derived artifacts | `metaphor agent install source-driven-development` |
 | `test-driven-development` | skill | Red/green/refactor loop | You want tests to drive the implementation | `metaphor agent install test-driven-development` |
