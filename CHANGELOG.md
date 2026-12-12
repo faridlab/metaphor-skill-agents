@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-12
+
+### Changed
+- **`code-patterns` skill**: after a correction it now runs a loop. Fix the instance, record it in
+  the metaphora handbook's pattern corrections log (or raise the **Seen** count of its row), and
+  propose the template or check change with its test. A new pattern is added only for a shape
+  written three times or a correction seen twice. A correction also covers a reviewer's note and a
+  scaffold trial run that fails a gate. A repo's own scaffold (a package script such as
+  `pnpm make:area`) is used exactly like `metaphor make`, so the skill applies outside Rust too.
+  The pattern pages are described as live.
+
 ## [0.6.0] - 2026-12-12
 
 ### Added
