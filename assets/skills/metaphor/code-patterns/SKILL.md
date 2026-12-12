@@ -1,6 +1,6 @@
 ---
 name: code-patterns
-description: Start Rust code in a Metaphor project from the scaffold `metaphor make` writes, and review it against that scaffold before merge. Load it whenever you are about to write or change Rust code for a new entity, aggregate, value object, flow, handler, repository, service, event, command, query, migration, hook rule, refusal or event consumer, when reviewing such a change before it merges, when briefing a subagent to write such code, and when the owner corrects how code was written.
+description: Start Rust code in a Metaphor project from the scaffold `metaphor make` writes, and review it against that scaffold before merge. Load it whenever you are about to write or change Rust code for a new entity, aggregate, value object, flow, handler, repository, service, event, command, query, migration, hook rule, refusal or event consumer, when reviewing such a change before it merges, when briefing a subagent to write such code, when a repo's own scaffold (such as a `make:area` package script) covers the code at hand in any language, and whenever the owner or a reviewer corrects how code was written or a scaffold's trial run fails a gate.
 ---
 
 # Code patterns: start from the scaffold, end against it
@@ -10,10 +10,14 @@ A scaffold cannot be remembered wrong; a hand-written copy of one can. Start fro
 from a blank file and not from a nearby file that may predate the rules.
 
 Pattern pages, one per command, with the code and its wrong twin:
-<https://github.com/faridlab/metaphora/tree/main/docs/handbook/patterns> (they appear when the
-`metaphor make patterns` generator lands; if the folder is missing, `metaphor make <command> --help`
-and the plugin's `docs/commands-make.md` are the reference). If the repo has its own code rules
-page, read it too: it wins over this skill.
+<https://github.com/faridlab/metaphora/tree/main/docs/handbook/patterns>, rendered from the
+templates by `metaphor make patterns`, so they show exactly what your installed version writes. If
+the repo has its own code rules page, read it too: it wins over this skill.
+
+**A repo's own scaffold.** Some repos have a scaffold of their own for a shape `metaphor make` does
+not cover, often in another language: a package script such as `pnpm make:area <name> --entity
+<Thing>` for a typed client area. The repo's `CLAUDE.md` names it. Treat it exactly like
+`metaphor make`: start from it, do the steps it prints, and keep its guards.
 
 ## 1. Before writing
 
@@ -77,13 +81,29 @@ A departure is allowed only when the owner agrees; then record why next to the c
 Run the cheap per-change checks the repo's own `CLAUDE.md` names (format, lint, the tests of the
 changed code and of its direct users), as that file says.
 
-## 4. After a correction from the owner
+## 4. After a correction
 
-Fixing this instance is half the job. Ask what template or pattern would have prevented it, and
-propose that change: edit the template in `metaphor-plugin-codegen` together with its conformance
-test (`tests/template_conformance.rs`), then regenerate the pattern pages. Add a new pattern only
-for a shape written three times or a correction that keeps coming back. Do not edit a template as a
-side effect of unrelated work; propose it and let the owner decide.
+A correction is any of these: the owner or a reviewer says code was written the wrong way; a trial
+run of a scaffold fails a gate (`schema doctor`, `undeclared`, a type check, a test); or a review
+finds a departure that the scaffold itself caused. Fixing this one instance is half the job. The
+loop:
+
+1. **Fix the instance**, as asked.
+2. **Record it** in the handbook's
+   [pattern corrections](https://github.com/faridlab/metaphora/blob/main/docs/handbook/pattern-corrections.md)
+   log: what was wrong, how it was found, what now prevents it, the test that proves it. If the
+   same mistake already has a row, raise its **Seen** count and add the date instead of adding a row.
+   Until a prevention exists, **Prevented by** says `open`.
+3. **Propose the prevention**: the template or check change that would have made the mistake
+   impossible, together with its test. For `metaphor make`, that means the template in
+   `metaphor-plugin-codegen` with its conformance test (`tests/template_conformance.rs`), then
+   `metaphor make patterns --out docs/handbook/patterns` in metaphora. For a repo's own scaffold,
+   it means that repo's template and the check its gate runs. Do not change a template as a side
+   effect of unrelated work: propose it, and let the owner decide. A template change in the
+   framework needs a plugin release, and that is the owner's call too.
+4. **Count before adding a pattern.** A new pattern needs a shape written at least three times, or
+   a correction whose **Seen** has reached 2. A one-off goes into an existing template, or stays a
+   review note.
 
 ## 5. In every agent brief
 
