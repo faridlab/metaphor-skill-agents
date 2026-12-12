@@ -28,6 +28,7 @@ metaphor dev serve               # run the current app
 - **MUST** declare every required runtime env var in the matching `.env.*.example` template (the example is the contract; stacks fail-fast on missing vars — no silent defaults).
 - **MUST** use `{$VAR}` parse-time placeholders for Caddy site addresses, never `{env.VAR}`.
 - **SHOULD** use `metaphor dev` / `metaphor test` / `metaphor build` over raw `cargo` / `gradle`.
+- **MUST** start new Rust code from `metaphor make` (`flow`, `value-object`, `refusal`, `hook-rule`, `ext`, `migration --rls`, `consumer`), run from the app's crate root, never from a hand-copied file; load the `code-patterns` skill before writing or reviewing it, and name the commands in every agent brief. Patterns: <https://github.com/faridlab/metaphora/tree/main/docs/handbook/patterns>.
 - **MUST** run the chaos gate after business-flow-level changes (new/changed flow, cross-module seam, new external dependency, tenancy/RLS/auth, runtime infra) — see `docs/chaos/README.md` where the workspace defines one. Typos, cosmetics, docs-only, tests-only, and behavior-identical refactors are exempt.
 - **MUST** read the target repo's own `CLAUDE.md` before working in any repo (each app, each module clone, sibling repos). The more-local `CLAUDE.md` always wins; don't carry assumptions across repo boundaries. Protocol: `docs/agent/cross-repo.md` where present.
 

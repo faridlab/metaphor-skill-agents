@@ -5,6 +5,23 @@ All notable changes to `metaphor-skill-agents` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **`code-patterns` skill** (`metaphor/`): start Rust code in a Metaphor project from the scaffold
+  `metaphor make` writes instead of a blank or copied file. It maps a task to its command (flow,
+  value-object, refusal, hook-rule, ext, migration with `--rls`, consumer, aggregate and the rest),
+  says to read and do the manual steps `make` prints, to fill in the flagged placeholders and keep
+  every guard, to compare the diff with the pattern before merge and report each departure in
+  severity buckets, to turn an owner correction into a template change with its conformance test,
+  and to name the commands in every agent brief. It does not replace the repo's gates or the
+  judgment rules. Catalog totals are now 29 skills and 13 subagents.
+
+### Changed
+- **`type-module`, `type-backend-service` and `workspace-consumer` templates** each gain a line
+  pointing new hand-written code at `metaphor make`, the `code-patterns` skill and the handbook's
+  pattern pages. Projects pick this up with `metaphor agent claude update`.
+
 ## [0.5.0] - 2026-12-05
 
 ### Removed

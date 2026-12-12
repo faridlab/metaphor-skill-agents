@@ -8,6 +8,7 @@ independent second opinion on correctness, quality, and risk.
 | Name | Kind | What it does | Reach for it when… | Install |
 |------|------|--------------|--------------------|---------|
 | `code-reviewer` | agent | Independent PR/diff reviewer; flags real issues with `file:line` | You want a diff reviewed and concrete issues surfaced | `metaphor agent install code-reviewer` |
+| `code-patterns` | skill | Compare the diff against the `metaphor make` scaffold it started from and report every departure by severity | A change writes or edits Rust code of a shape `make` produces | `metaphor agent install code-patterns` |
 | `security-auditor` | agent | OWASP-style diff audit, exploit-focused findings | You want the diff checked for exploitable weaknesses | `metaphor agent install security-auditor` |
 | `perf-analyzer` | agent | Hot-path and allocation analysis, impact-ranked fixes | The change might regress performance | `metaphor agent install perf-analyzer` |
 | `council` | skill | Multi-persona board that judges a unit's maturity/architecture/readiness and returns one least-downside call | You want a higher-altitude review than a diff — is this module/service/framework actually sound and ready? | `metaphor agent install council` |
